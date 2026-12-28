@@ -1,0 +1,8 @@
+services:
+  stevebot:
+    build: .
+    restart: unless-stopped
+    environment:
+      TOKEN: ${TOKEN:?put TOKEN=your-bot-token in a file called .env}
+    volumes:
+      - ./data:/app/data

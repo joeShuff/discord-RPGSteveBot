@@ -141,3 +141,9 @@ dealbot_config.db
 git/git_access_token.txt
 
 steve_bot_storage.db
+
+# Save files
+/data/
+*.db
+*.before-2.0
+.ruff_cache/
