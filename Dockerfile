@@ -1,13 +1,14 @@
-FROM python:3.8-slim-buster
+FROM python:3.13-slim
 
 WORKDIR /app
 
-COPY requirements.txt requirements.txt
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-RUN pip3 install -r requirements.txt
+COPY bot.py .
+COPY stevebot stevebot
 
-COPY . .
-RUN mkdir config
+# Save files live here
+VOLUME /app/data
 
-CMD ["python3", "bot.py"]
-
+CMD ["python", "-u", "bot.py"]
